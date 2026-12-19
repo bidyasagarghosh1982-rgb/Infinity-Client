@@ -1,0 +1,327 @@
+/* ============================================================
+   Launcher UI polish: GUI scale, working background presets and
+   light entering motion. Imported last so it refines every page.
+   ============================================================ */
+
+/* ---------------- UI + icon scale ----------------
+   --gui-scale grows text and controls; --icon-scale zooms the emblems independently.
+   Both are applied by lib/theme.ts from their own Settings sliders. */
+
+:root {
+  --gui-scale: 1;
+  --icon-scale: 1;
+  --app-bg: linear-gradient(160deg, #140a26 0%, #170e2b 55%, #0d0918 100%);
+}
+
+body {
+  font-size: calc(14px * var(--gui-scale));
+}
+
+/* Headings, panels and form copy */
+.page-head h1 {
+  font-size: calc(22px * var(--gui-scale));
+}
+
+.page-head p,
+.page-head .muted {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+.panel-head h3,
+.panel h3 {
+  font-size: calc(14px * var(--gui-scale));
+}
+
+.panel,
+.panel-block {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+.panel-head .muted,
+.panel-foot p,
+.panel-foot span,
+.panel-foot .hint {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+.field > span:first-child,
+.field label > span:first-child,
+.tool-row label,
+.voice-row label {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+.field textarea,
+.field select,
+.search input,
+.filter-bar .search input,
+.top-search input {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+.hint {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+.toggle strong {
+  font-size: calc(12.5px * var(--gui-scale));
+}
+
+.toggle small {
+  font-size: calc(11.5px * var(--gui-scale));
+}
+
+.kv li {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+/* Buttons */
+button.ghost,
+button.ghost.block,
+button.primary,
+button.primary.block {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+button.ghost.small,
+button.primary.small,
+.inline-form .ghost,
+.inline-form .primary,
+.ai-plan-foot .ghost,
+.ai-plan-foot .primary,
+.cos-stage-actions .primary,
+.cos-stage-actions .ghost.small,
+.panel-block .actions .primary.small,
+.panel-block .actions .ghost.small,
+.filter-bar .ghost.small,
+.mods-toolbar .ghost.small,
+.updates-toolbar .ghost.small,
+.h-section .h-head .ghost.small {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+/* Tabs and card text */
+.type-tabs button,
+.packs-tabs button,
+.diag-nav button,
+.library-tab {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+.source-switch button,
+.seg button,
+.software,
+.install-btn,
+.skincape-tab {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+.result-title strong,
+.cos-tile-meta strong,
+.quick-text strong {
+  font-size: calc(13px * var(--gui-scale));
+}
+
+.result-desc,
+.quick-text span,
+.cos-note {
+  font-size: calc(12px * var(--gui-scale));
+}
+
+.cos-tile-meta span {
+  font-size: calc(11px * var(--gui-scale));
+}
+
+/* One independent icon-size control: --icon-scale zooms every emblem in place, without
+   touching the UI text or the layout boxes that hold the icons. */
+svg {
+  zoom: var(--icon-scale);
+}
+
+.result-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.result-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.quick-art,
+.quick-badge {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+}
+
+.quick-art svg {
+  width: 24px;
+  height: 24px;
+}
+
+.big-empty svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* ---------------- Background presets ----------------
+   The Settings preset id lands on <html data-background="…">; each one paints a real gradient
+   behind the shell and every page. */
+
+html[data-background='aurora'] {
+  --app-bg: radial-gradient(1100px 620px at 12% -8%, rgba(139, 92, 246, 0.26), transparent 62%),
+    radial-gradient(900px 520px at 92% 4%, rgba(34, 211, 238, 0.12), transparent 60%),
+    linear-gradient(160deg, #150b26, #1c1033 58%, #0c0a1a);
+}
+
+html[data-background='midnight'] {
+  --app-bg: radial-gradient(900px 520px at 80% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+    linear-gradient(160deg, #07050d, #101528 60%, #0a0f1c);
+}
+
+html[data-background='nebula'] {
+  --app-bg: radial-gradient(1000px 560px at 20% -12%, rgba(168, 85, 247, 0.24), transparent 62%),
+    radial-gradient(800px 460px at 88% 12%, rgba(244, 63, 94, 0.12), transparent 60%),
+    linear-gradient(160deg, #1a0b2e, #3b1052 52%, #0d1030);
+}
+
+html[data-background='forest'] {
+  --app-bg: radial-gradient(1000px 560px at 16% -10%, rgba(16, 185, 129, 0.18), transparent 62%),
+    linear-gradient(160deg, #08140f, #12271c 56%, #0a1a1f);
+}
+
+html[data-background='mono'] {
+  --app-bg: radial-gradient(800px 480px at 50% -20%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(160deg, #0a0a0c, #141418 60%, #0b0b0e);
+}
+
+html[data-background='starfield'] {
+  --app-bg: radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 72% 14%, rgba(190, 220, 255, 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 62%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 86% 74%, rgba(200, 230, 255, 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 12% 84%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(900px 520px at 70% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+    linear-gradient(160deg, #05060f, #0b1226 58%, #05070f);
+}
+
+html[data-background='ember'] {
+  --app-bg: radial-gradient(1000px 560px at 18% -10%, rgba(245, 158, 11, 0.2), transparent 62%),
+    radial-gradient(800px 460px at 88% 18%, rgba(239, 68, 68, 0.14), transparent 60%),
+    linear-gradient(160deg, #1a0a06, #3a1408 55%, #120806);
+}
+
+html[data-background] body,
+html[data-background] .main {
+  background: var(--app-bg);
+  background-attachment: fixed;
+}
+
+/* Slow drift of the background gradient. Off when motion is off or performance mode is on. */
+@keyframes bg-drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 70%;
+  }
+}
+
+html[data-bg-anim='true'][data-background] body,
+html[data-bg-anim='true'][data-background] .main {
+  background-size: 160% 160%;
+  animation: bg-drift 30s ease-in-out infinite alternate;
+}
+
+html[data-anim='off'][data-bg-anim='true'][data-background] body,
+html[data-anim='off'][data-bg-anim='true'][data-background] .main,
+html.perf-lite[data-bg-anim='true'][data-background] body,
+html.perf-lite[data-bg-anim='true'][data-background] .main {
+  animation: none;
+}
+
+/* Frosted glass panels. The blur sits behind the translucent surface colour. */
+html[data-glass='true'] :is(.panel, .topbar, .rail, .modal-card, .instance-card, .home-instance-card, .server-card) {
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+html.perf-lite[data-glass='true'] :is(.panel, .topbar, .rail, .modal-card) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Live wallpaper preview in Appearance Studio. */
+.wallpaper-preview {
+  position: relative;
+  height: 120px;
+  margin-top: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--app-bg);
+  background-size: 160% 160%;
+  overflow: hidden;
+}
+
+.wallpaper-preview.animated {
+  animation: bg-drift 30s ease-in-out infinite alternate;
+}
+
+.wallpaper-preview span {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* ---------------- Motion ----------------
+   Pages and their cards rise in once. Fill mode stays "backwards" so the finished animation does
+   not pin transform and block the hover lift on cards. */
+
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Every view switch fades and slides the new page in. */
+.page {
+  animation: ui-rise 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+:is(.panel, .result-card, .cos-tile, .quick-tile, .instance-card, .home-instance-card, .server-card, .discovery-card) {
+  animation: ui-rise 0.26s ease-out backwards;
+}
+
+:is(.result-grid > .result-card, .cos-grid > .cos-tile, .quick-row > .quick-tile):nth-child(2) {
+  animation-delay: 0.03s;
+}
+
+:is(.result-grid > .result-card, .cos-grid > .cos-tile, .quick-row > .quick-tile):nth-child(3) {
+  animation-delay: 0.06s;
+}
+
+:is(.result-grid > .result-card, .cos-grid > .cos-tile, .quick-row > .quick-tile):nth-child(4) {
+  animation-delay: 0.09s;
+}
+
+/* Performance mode and reduced-motion users keep the instant, static UI. */
+.perf-lite :is(.page, .panel, .result-card, .cos-tile, .quick-tile, .instance-card, .home-instance-card, .server-card, .discovery-card) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.page, .panel, .result-card, .cos-tile, .quick-tile, .instance-card, .home-instance-card, .server-card, .discovery-card) {
+    animation: none;
+  }
+}

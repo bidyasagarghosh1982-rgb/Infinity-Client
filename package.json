@@ -1,0 +1,114 @@
+{
+  "name": "infinity-launcher",
+  "productName": "Infinity Launcher",
+  "version": "1.0.0",
+  "description": "Infinity Launcher - a modern Minecraft Java Edition launcher",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "author": "Infinity",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.electron.json",
+    "build:icon": "node scripts/build-icon.mjs",
+    "build": "npm run build:renderer && npm run build:main",
+    "dist": "npm run build:icon && npm run build && electron-builder --win",
+    "dist:win": "npm run build:icon && npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux AppImage",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test:bedrock": "node --test tools/bedrockpaths.test.cjs tools/bedrockfolders.test.cjs tools/bedrockversions.test.cjs tools/bedrockaddons.test.cjs tools/bedrockworkspace.test.cjs tools/bedrockpack.test.cjs",
+    "audit:bedrock": "node tools/bedrock-audit.cjs --json audit/phase0-bedrock.json",
+    "verify:native": "node tools/verify-native.cjs",
+    "bench:mesher": "node tools/mesher-bench.cjs",
+    "test:music": "node --test tools/music.test.cjs",
+    "test:fsr": "node --test tools/fsr.test.cjs",
+    "test:offline": "node --test tools/offline.test.cjs",
+    "test:recording": "npm run build:main && vite build --config tools/recording-test/vite.config.mjs && electron tools/recording-test/main.cjs",
+    "test:playback": "npm run build:main && electron tools/recording-playback-test.cjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "lucide-react": "^1.89.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "wrangler": "4.148.0"
+  },
+  "build": {
+    "appId": "com.infinity.launcher",
+    "productName": "Infinity Launcher",
+    "copyright": "Infinity",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "artifactName": "Infinity-Launcher-linux-${arch}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games",
+      "artifactName": "Infinity-Launcher-macos-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Infinity Launcher",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist/**/*",
+      "index.html",
+      "build/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native",
+        "filter": [
+          "**/*",
+          "!**/.toolchain/**",
+          "!**/build-cmake/**",
+          "!**/CMakeFiles/**",
+          "!**/CMakeCache.txt",
+          "!**/*.pdb",
+          "!**/*.o",
+          "!**/*.obj"
+        ]
+      }
+    ]
+  }
+}

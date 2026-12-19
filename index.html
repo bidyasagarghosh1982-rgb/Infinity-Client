@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinity Launcher</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #08060d; }
+      #boot-native {
+        position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+        display: grid; place-items: center;
+        background: radial-gradient(120% 140% at 50% 0%, #1b0f2b 0%, #08060d 62%, #050409 100%);
+        color: #f4f4fa; font-family: "Segoe UI", system-ui, sans-serif;
+        user-select: none; -webkit-app-region: drag;
+        transition: opacity .2s ease;
+      }
+      #boot-native.leaving { opacity: 0; }
+      #boot-native .car {
+        position: absolute; inset: -3%; width: 106%; height: 106%;
+        object-fit: cover; opacity: .62;
+        filter: saturate(.95) brightness(.82);
+        animation: drive 7s cubic-bezier(.2,.7,.2,1) both;
+        -webkit-user-drag: none;
+      }
+      #boot-native .veil {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(70% 90% at 50% 42%, rgba(8,6,13,.10) 0%, rgba(8,6,13,.72) 100%),
+          linear-gradient(180deg, rgba(8,6,13,.25) 0%, rgba(8,6,13,.10) 40%, rgba(8,6,13,.88) 100%);
+      }
+      @keyframes drive {
+        0% { transform: scale(1.10) translateX(1.8%); }
+        100% { transform: scale(1.0) translateX(0); }
+      }
+      #boot-native .mark {
+        width: 54px; height: 54px; margin: 0 auto 12px;
+        display: grid; place-items: center; border-radius: 14px;
+        background: linear-gradient(150deg, #ffa45c, #ff7a1f);
+        color: #140b04; font-size: 34px; font-weight: 800; line-height: 1;
+        box-shadow: 0 10px 30px rgba(255, 138, 61, .28);
+      }
+      #boot-native .wrap { position: relative; z-index: 2; text-align: center; }
+      #boot-native .name { font-size: 23px; font-weight: 800; letter-spacing: .16em; }
+      #boot-native .sub { margin-top: 4px; font-size: 9px; letter-spacing: .34em; color: #ff9a55; }
+      #boot-native .bar { width: 190px; height: 3px; margin: 20px auto 0; border-radius: 2px; background: rgba(255,255,255,.09); overflow: hidden; }
+      #boot-native .bar i { display: block; width: 38%; height: 100%; border-radius: 2px; background: #ff8a3d; animation: run 1.05s ease-in-out infinite; }
+      #boot-native .hint { margin-top: 14px; font-size: 9.5px; letter-spacing: .12em; color: #6f6a7a; }
+      @keyframes run { 0% { transform: translateX(-105%); } 100% { transform: translateX(370%); } }
+      /* Loading-screen motion chosen in Appearance Studio. */
+      @keyframes boot-zoom { from { transform: scale(1.18); opacity: .25; } to { transform: scale(1); opacity: .62; } }
+      html[data-boot='zoom'] #boot-native .car { animation: boot-zoom 1.2s ease-out both; }
+      html[data-boot='still'] #boot-native .car { animation: none; }
+      html[data-boot='still'] #boot-native .bar i { animation: none; width: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="boot-native">
+      <img class="car" src="/src/assets/boot-hero.webp" alt="" draggable="false" />
+      <div class="veil"></div>
+      <div class="wrap">
+        <div class="mark">∞</div>
+        <div class="name">INFINITY</div>
+        <div class="sub">LAUNCHER</div>
+        <div class="bar"><i></i></div>
+        <div class="hint">STARTING · 4 GB / INTEGRATED GPU PROFILE</div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

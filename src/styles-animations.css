@@ -1,0 +1,123 @@
+/* Animation Engine: mannequin stage, preset cards and the per-instance list. */
+
+.anim-stage {
+  display: grid;
+  place-items: center;
+  height: 340px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18), transparent 62%),
+    linear-gradient(180deg, #16101f 0%, #0d0913 100%);
+}
+
+.anim-views {
+  margin-bottom: 12px;
+}
+
+.anim-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.anim-preset {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 13px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.anim-preset:hover {
+  border-color: rgba(158, 108, 247, 0.55);
+}
+
+.anim-preset.on {
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.16);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.22);
+}
+
+.anim-preset strong {
+  font-size: 13px;
+}
+
+.anim-preset span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+.anim-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.anim-instances {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.anim-instance {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.anim-instance-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.anim-instance-name strong {
+  font-size: 13px;
+}
+
+.anim-mod {
+  font-size: 11.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anim-mod.on {
+  color: #5fd3a8;
+}
+
+.anim-instance select {
+  flex: none;
+  min-width: 170px;
+}
+
+@media (max-width: 900px) {
+  .anim-stage {
+    height: 260px;
+  }
+
+  .anim-instance {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
