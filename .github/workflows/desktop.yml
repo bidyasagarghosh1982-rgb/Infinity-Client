@@ -1,0 +1,95 @@
+name: Desktop Release (Linux and macOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach the files to'
+        required: false
+        default: 'v1.0.0'
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux
+            args: --linux AppImage --x64
+          - os: macos-13
+            platform: macos-x64
+            args: --mac dmg --x64
+          - os: macos-14
+            platform: macos-arm64
+            args: --mac dmg --arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+
+    steps:
+      - name: Fetch the desktop app package
+        run: |
+          set -e
+          mkdir -p app
+          cd app
+          curl -fsSL -o app.zip https://infinity-client.freebuff.site/downloads/desktop-build.zip
+          unzip -q app.zip
+          rm app.zip
+          ls -la
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build package
+        working-directory: app
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npx --yes electron-builder@26.18.0 ${{ matrix.args }} --publish never
+
+      - name: Collect files
+        run: |
+          set -e
+          mkdir -p out
+          find app/release -maxdepth 2 -type f \( -name '*.AppImage' -o -name '*.dmg' \) -exec cp {} out/ \;
+          ls -la out
+          find out -type f | grep -q . || (echo "No package was built"; exit 1)
+
+      - name: Upload files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: out/*
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    timeout-minutes: 15
+
+    steps:
+      - name: Download files
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+
+      - name: List files
+        run: ls -la release-artifacts
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: release-artifacts/*
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
