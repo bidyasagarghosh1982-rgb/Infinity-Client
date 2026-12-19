@@ -1,0 +1,27 @@
+name: Import desktop source
+
+on: workflow_dispatch
+
+jobs:
+  import:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch and unpack desktop source
+        run: |
+          set -e
+          curl -fsSL -o /tmp/desktop-src.tgz https://infinity-client.freebuff.site/downloads/desktop-src.tgz
+          tar -xzf /tmp/desktop-src.tgz -C .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add desktop app source for Linux and macOS builds"
+          git push
