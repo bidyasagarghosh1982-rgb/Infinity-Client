@@ -17,7 +17,9 @@ The Android app is a real Kotlin + Jetpack Compose launcher module in `android/`
 
 ## Desktop: Linux and macOS
 
-`.github/workflows/desktop.yml` packages the Electron desktop app for Linux and macOS and attaches the files to the GitHub Release:
+The desktop app source is in this repository: `src/`, `electron/`, `scripts/`, `build/`, `index.html`, `package.json`, `package-lock.json`, `vite.config.ts` and the TypeScript config files.
+
+`.github/workflows/desktop.yml` checks out this repository, runs `npm ci` and `npm run build`, then packages the Electron desktop app for Linux and macOS and attaches the files to the GitHub Release:
 
 - Linux x86_64: `Infinity-Launcher-linux-x86_64.AppImage`
 - macOS Intel: `Infinity-Launcher-macos-x64.dmg`
@@ -25,7 +27,7 @@ The Android app is a real Kotlin + Jetpack Compose launcher module in `android/`
 
 The macOS builds are not signed. On the first open, allow the app in System Settings.
 
-`desktop.yml` reads the app package from the website (`/downloads/desktop-build.zip`). That package holds the built renderer and main files, the app icon and `adm-zip`. Run it with `workflow_dispatch` and the release tag to attach the files to (default `v1.0.0`).
+Run the workflow with `workflow_dispatch` and the release tag to attach the files to (default `v1.0.0`).
 
 ## iOS
 
@@ -43,16 +45,4 @@ All download links point at:
 
 ## Build the APK with GitHub Actions
 
-- `.github/workflows/android.yml` builds `app-debug.apk` on every push to `main` that touches `android/`. The APK is uploaded as the `Infinity-Launcher-Android` artifact.
-- `.github/workflows/release.yml` runs on `v*` tags. It builds the APK and publishes it to a GitHub Release as `Infinity-Launcher-android.apk`.
-
-Local APK build:
-
-```bash
-cd android
-gradle :app:assembleDebug
-```
-
-## Discord
-
-Discord server setup guide: `docs/discord-server-setup.md`
+`.github/workflows/release.yml` builds the Android debug APK from `android/` and attaches it to the GitHub Release as `Infinity-Launcher-android.apk`. Run it with `workflow_dispatch` or push a `v*` tag.
